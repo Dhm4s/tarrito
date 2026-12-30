@@ -1,0 +1,1605 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>Nuestro Tarrito ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700&family=Nunito:wght@400;600;700;800&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* =========================================
+   SISTEMA DE DISEÑO PREMIUM
+   ========================================= */
+:root {
+  /* Paleta Base (Noche por defecto) */
+  --bg-top: #0f172a;
+  --bg-bot: #020617;
+  --texto: #f8fafc;
+  --texto-muted: #94a3b8;
+  
+  /* Tarro Realista */
+  --tarro-borde: rgba(148, 163, 184, 0.4);
+  --tarro-bg: rgba(15, 23, 42, 0.3);
+  --tarro-shine: rgba(255, 255, 255, 0.1);
+  --tarro-shadow: rgba(0, 0, 0, 0.5);
+  
+  /* Acentos */
+  --acento: #f472b6; /* Pink */
+  --secundario: #38bdf8; /* Sky */
+  --panel: rgba(30, 41, 59, 0.7);
+  --panel-border: rgba(255, 255, 255, 0.08);
+  
+  /* Papel */
+  --papel-bg: #fef3c7;
+  --papel-tinta: #451a03;
+  
+  /* Efectos */
+  --glass: blur(12px) saturate(180%);
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-glow: 0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+body {
+  margin: 0; min-height: 100vh;
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bot));
+  color: var(--texto);
+  font-family: 'Nunito', sans-serif;
+  font-size: 16px; line-height: 1.5;
+  overflow-x: hidden;
+  transition: background 1s ease;
+}
+
+/* =========================================
+   AMBIENTE Y CIELO
+   ========================================= */
+#cielo { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+#sol, #luna {
+  position: absolute; font-size: 60px;
+  transition: all 1.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 0 30px rgba(255, 255, 255, 0.3));
+}
+#niebla {
+  position: fixed; inset: -20%; z-index: 1; pointer-events: none; opacity: 0;
+  background: 
+    radial-gradient(circle at 30% 50%, rgba(200, 220, 255, 0.15), transparent 50%),
+    radial-gradient(circle at 70% 40%, rgba(180, 200, 255, 0.1), transparent 40%);
+  animation: moverNiebla 25s ease-in-out infinite alternate;
+  transition: opacity 2s ease;
+}
+@keyframes moverNiebla { from { transform: translateX(-5%) scale(1); } to { transform: translateX(5%) scale(1.1); } }
+
+/* =========================================
+   LAYOUT Y TIPOGRAFÍA
+   ========================================= */
+main { position: relative; z-index: 2; max-width: 560px; margin: auto; padding: 20px; padding-bottom: 80px; }
+h1 {
+  text-align: center; font-weight: 800; letter-spacing: -0.5px;
+  margin: 10px 0 5px; font-size: 32px;
+  background: linear-gradient(135deg, var(--acento), var(--secundario));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 2px 10px rgba(244, 114, 182, 0.3));
+}
+h2 { text-align: center; margin: 15px 0; font-size: 22px; color: var(--secundario); font-weight: 700; }
+p { margin: 8px 0; }
+
+/* =========================================
+   COMPONENTES UI (GLASSMORPHISM)
+   ========================================= */
+.login, #recuento, .modal-panel, #admin {
+  background: var(--panel);
+  backdrop-filter: var(--glass); -webkit-backdrop-filter: var(--glass);
+  border: 1px solid var(--panel-border);
+  border-radius: 20px;
+  box-shadow: var(--shadow-md), var(--shadow-glow);
+}
+
+.login { padding: 24px; margin: 20px auto; max-width: 380px; animation: slideUp 0.5s ease-out; }
+@keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+#quien { display: flex; gap: 12px; justify-content: center; margin-top: 15px; }
+#quien button, button {
+  font-family: inherit; font-weight: 700; cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+#quien button {
+  flex: 1; padding: 16px; font-size: 18px;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border);
+  color: var(--texto); border-radius: 14px;
+}
+#quien button:hover { background: rgba(255,255,255,0.1); transform: translateY(-2px); border-color: var(--secundario); }
+
+input, textarea, select {
+  width: 100%; padding: 12px 16px; margin: 8px 0;
+  background: rgba(0,0,0,0.2); border: 1px solid var(--panel-border);
+  border-radius: 12px; color: var(--texto); font-family: inherit; font-size: 16px;
+  outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus, textarea:focus { border-color: var(--secundario); box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.2); }
+
+button {
+  padding: 10px 16px; border-radius: 12px;
+  border: 1px solid var(--secundario); background: rgba(56, 189, 248, 0.1);
+  color: var(--texto); font-size: 15px;
+}
+button:hover { background: rgba(56, 189, 248, 0.2); transform: translateY(-1px); }
+button:active { transform: scale(0.98); }
+button:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+#passerr { color: #fb7185; font-size: 14px; margin-top: 6px; font-weight: 600; }
+#entrar { width: 100%; margin-top: 10px; background: var(--acento); border-color: var(--acento); color: white; }
+#entrar:hover { background: #db2777; }
+
+/* =========================================
+   TARRO INTERACTIVO 3D
+   ========================================= */
+#tarro-wrap {
+  position: relative; margin: 30px auto; width: 300px; height: 400px;
+  perspective: 1000px; /* Clave para el 3D */
+}
+#tarro {
+  position: absolute; inset: 0;
+  border: 2px solid var(--tarro-borde);
+  border-top-width: 12px; border-radius: 30px 30px 70px 70px;
+  background: var(--tarro-bg);
+  backdrop-filter: blur(4px);
+  box-shadow:
+    inset 0 0 40px rgba(255,255,255,0.05),
+    inset 0 10px 20px rgba(255,255,255,0.05),
+    0 20px 50px var(--tarro-shadow);
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out, background 1s, border-color 1s; /* Movimiento suave */
+}
+/* Reflejo del vidrio */
+#tarro::before {
+  content: ""; position: absolute; top: -20%; left: -30%; width: 60%; height: 140%;
+  background: linear-gradient(115deg, rgba(255,255,255,0.2), transparent 60%);
+  transform: rotate(10deg); pointer-events: none; mix-blend-mode: overlay;
+}
+/* Brillo inferior */
+#tarro::after {
+  content: ""; position: absolute; bottom: 0; left: 10%; right: 10%; height: 20px;
+  border-radius: 0 0 50px 50px; background: rgba(255,255,255,0.1);
+  filter: blur(4px); pointer-events: none;
+}
+canvas#fisica { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; }
+
+/* ESTRELLAS CARITA */
+.estrella-carita {
+  position: absolute; width: 52px; height: 52px; pointer-events: none; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  will-change: transform, left, top;
+}
+.estrella-carita .cejas { position: absolute; top: 15px; display: flex; gap: 10px; }
+.estrella-carita .ceja { width: 7px; height: 2px; background: #1e293b; border-radius: 2px; transform: rotate(20deg); }
+.estrella-carita .ceja.der { transform: rotate(-20deg); }
+.estrella-carita .ojos { display: flex; gap: 6px; margin-top: 6px; }
+.estrella-carita .ojo { width: 5px; height: 5px; border-radius: 50%; background: #1e293b; }
+.estrella-carita .boca { width: 10px; height: 5px; margin-top: 3px; border: 2px solid #1e293b; border-top: 0; border-radius: 0 0 10px 10px; transform: rotate(180deg); }
+.estrella-carita .lagrima { position: absolute; top: 26px; left: 16px; width: 3px; height: 6px; border-radius: 0 0 50% 50%; background: #38bdf8; opacity: 0.8; animation: llorar 2s infinite; }
+@keyframes llorar { 0% { transform: translateY(0); opacity: 0.8; } 100% { transform: translateY(10px); opacity: 0; } }
+
+/* =========================================
+   PAPELITO MEJORADO
+   ========================================= */
+#papelera { margin: 25px auto; max-width: 400px; perspective: 800px; }
+#papelito {
+  position: relative; background: var(--papel-bg); color: var(--papel-tinta);
+  padding: 24px; border-radius: 4px 12px 8px 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.3), inset 0 0 40px rgba(200,170,110,0.2);
+  transform: rotate(-1deg);
+  background-image: repeating-linear-gradient(180deg, transparent 0 28px, rgba(90,70,140,0.1) 28px 29px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+#papelito:hover { transform: rotate(0deg) translateY(-3px); box-shadow: 0 15px 35px rgba(0,0,0,0.4); }
+#papelito::before { /* Cinta adhesiva */
+  content: ""; position: absolute; top: -12px; left: 50%; transform: translateX(-50%) rotate(-2deg);
+  width: 90px; height: 24px; background: rgba(255,255,255,0.4);
+  border-left: 1px dashed rgba(0,0,0,0.1); border-right: 1px dashed rgba(0,0,0,0.1);
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1); backdrop-filter: blur(2px);
+}
+#papel-fecha { display: block; font-size: 13px; opacity: 0.6; border-bottom: 1px dashed rgba(0,0,0,0.2); padding-bottom: 8px; margin-bottom: 12px; font-weight: 700; }
+#papelito textarea {
+  width: 100%; min-height: 100px; border: 0; background: transparent; color: var(--papel-tinta);
+  resize: none; font-family: 'Gaegu', cursive; font-size: 20px; line-height: 29px; outline: none;
+}
+#enviar-tarro {
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin: 15px auto 0; padding: 12px 20px; border-radius: 14px;
+  border: 1px solid var(--secundario); background: rgba(56, 189, 248, 0.15);
+  color: var(--papel-tinta); font-weight: 800; font-size: 17px; width: 100%;
+}
+#enviar-tarro:hover { background: rgba(56, 189, 248, 0.3); transform: scale(1.02); }
+
+/* =========================================
+   CUPONES BAR & MODAL
+   ========================================= */
+#cupones-bar { display: flex; gap: 12px; justify-content: center; margin: 20px auto 0; flex-wrap: wrap; }
+#cupones-bar button {
+  position: relative; padding: 12px 18px; border-radius: 16px; font-weight: 700;
+  background: var(--panel); border: 1px solid var(--panel-border);
+  display: flex; align-items: center; gap: 8px;
+}
+#cupones-bar button:hover { border-color: var(--acento); background: rgba(244, 114, 182, 0.1); }
+.cnt {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 24px; height: 24px; padding: 0 6px; border-radius: 99px;
+  background: var(--acento); color: white; font-size: 13px; font-weight: 800;
+}
+.cnt.vacio { background: rgba(255,255,255,0.1); color: var(--texto-muted); }
+
+.modal { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; padding: 20px; }
+.modal[hidden] { display: none; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(0,0,0,0.6); backdrop-filter: blur(5px); animation: fadeIn 0.3s; }
+@keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+.modal-panel {
+  position: relative; width: 100%; max-width: 480px; max-height: 85vh;
+  display: flex; flex-direction: column; overflow: hidden;
+  animation: scaleIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+@keyframes scaleIn { from { transform: scale(0.9); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+.modal-head {
+  display: flex; align-items: center; justify-content: space-between; padding: 16px;
+  border-bottom: 1px solid var(--panel-border); background: rgba(0,0,0,0.2);
+}
+.modal-tabs { display: flex; gap: 8px; }
+.modal-tab {
+  padding: 8px 14px; border-radius: 10px; border: 1px solid transparent;
+  background: transparent; color: var(--texto-muted); font-weight: 700; font-size: 14px;
+}
+.modal-tab.activo { color: var(--texto); background: rgba(255,255,255,0.1); border-color: var(--panel-border); }
+.modal-close { width: 32px; height: 32px; border-radius: 50%; border: none; background: rgba(255,255,255,0.1); color: var(--texto); font-size: 18px; }
+.modal-body { padding: 20px; overflow-y: auto; display: flex; flex-direction: column; gap: 16px; }
+.modal-subtitulo { font-weight: 800; font-size: 14px; text-transform: uppercase; letter-spacing: 1px; color: var(--acento); margin: 8px 0 0; }
+
+/* CUPON CARD DORADA PREMIUM */
+.cupon-card {
+  position: relative;
+  background: linear-gradient(135deg, #fef3c7 0%, #fde68a 50%, #f59e0b 100%);
+  color: #78350f; border-radius: 16px; padding: 18px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.5);
+  border: 1px solid #d97706; overflow: hidden;
+}
+.cupon-card::before { content:""; position:absolute; inset:4px; border:1px dashed rgba(120,53,15,0.3); border-radius:12px; pointer-events:none; }
+.cupon-top { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.cupon-icono { font-size: 28px; filter: drop-shadow(0 2px 4px rgba(0,0,0,0.2)); }
+.cupon-titulo { font-weight: 800; font-size: 18px; letter-spacing: 1px; text-transform: uppercase; }
+.cupon-mes { font-size: 12px; opacity: 0.8; font-weight: 700; }
+.cupon-ganador { margin-left: auto; background: rgba(120,53,15,0.1); padding: 4px 10px; border-radius: 99px; font-weight: 800; font-size: 13px; border: 1px solid rgba(120,53,15,0.2); }
+.cupon-perforacion { border-top: 2px dashed rgba(120,53,15,0.3); margin: 12px 0; position: relative; }
+.cupon-perforacion::after { content:"✂️"; position:absolute; right:0; top:-12px; font-size:14px; opacity:0.7; background: #fde68a; padding-left: 4px; }
+.cupon-reto { font-family: 'Gaegu', cursive; font-size: 20px; font-style: italic; margin: 8px 0 12px; padding: 10px; background: rgba(255,255,255,0.4); border-radius: 8px; border: 1px solid rgba(120,53,15,0.1); white-space: pre-wrap; }
+.cupon-badge { display: inline-block; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 800; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 0.5px; }
+.badge-creado { background: #fffbeb; color: #92400e; border: 1px solid #fcd34d; }
+.badge-reclamado { background: #ffedd5; color: #9a3412; border: 1px solid #fdba74; }
+.badge-recibido { background: #ecfccb; color: #3f6212; border: 1px solid #bef264; }
+.badge-cumplido { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+.cupon-acciones { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.cupon-acciones button { padding: 8px 14px; font-size: 14px; border-radius: 8px; border: 1px solid #78350f; background: rgba(255,255,255,0.6); color: #78350f; }
+.cupon-acciones button:hover { background: #fff; }
+.cupon-espera { font-size: 13px; opacity: 0.8; font-style: italic; }
+.cupon-pregunta { margin: 0; font-weight: 700; width: 100%; font-size: 14px; }
+.cupon-editor { width: 100%; min-height: 80px; margin: 8px 0; border-radius: 8px; padding: 10px; border: 1px solid #d97706; background: rgba(255,255,255,0.8); color: #78350f; font-family: inherit; resize: vertical; }
+.cupon-enviar { margin-top: 8px; width: 100%; padding: 12px; font-size: 16px; font-weight: 800; border: 0; border-radius: 10px; background: #78350f; color: #fef3c7; }
+.cupon-enviar:hover { background: #92400e; }
+.cupon-nuevo { outline: 2px solid var(--acento); outline-offset: 2px; }
+.cupon-info { background: rgba(255,255,255,0.05); border: 1px dashed var(--panel-border); border-radius: 12px; padding: 14px; color: var(--texto); font-size: 14px; }
+.cupon-info b { color: var(--acento); }
+
+/* ALERTAS */
+#alertas { max-width: 420px; margin: 10px auto 0; }
+.alerta-reclamo {
+  position: relative;
+  background: linear-gradient(135deg, #fef3c7, #fde68a);
+  color: #78350f; border-radius: 16px; padding: 18px; margin: 15px 0;
+  border: 2px dashed #d97706; box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+  animation: pulsoAlerta 2s infinite;
+}
+@keyframes pulsoAlerta { 0%,100% { transform: scale(1); box-shadow: 0 10px 30px rgba(0,0,0,0.3); } 50% { box-shadow: 0 15px 40px rgba(251, 191, 36, 0.4); } }
+.alerta-cumplir { animation: none; background: linear-gradient(135deg, #e0f2fe, #bae6fd); color: #0c4a6e; border-color: #0ea5e9; }
+.alerta-titulo { font-size: 20px; font-weight: 800; margin-bottom: 8px; line-height: 1.2; }
+.alerta-reto { font-family: 'Gaegu', cursive; font-style: italic; font-size: 19px; margin: 10px 0; background: rgba(255,255,255,0.5); padding: 10px; border-radius: 8px; white-space: pre-wrap; }
+.alerta-meta { font-size: 12px; opacity: 0.8; margin-bottom: 8px; font-weight: 700; text-transform: uppercase; }
+.alerta-btn { width: 100%; padding: 14px; font-size: 18px; font-weight: 800; cursor: pointer; background: #78350f; color: #fef3c7; border: 0; border-radius: 12px; margin-top: 8px; }
+.alerta-btn:hover { background: #92400e; }
+.alerta-cumplir .alerta-btn { background: #0c4a6e; color: #e0f2fe; }
+.alerta-cumplir .alerta-btn-sec { background: rgba(255,255,255,0.8); color: #0c4a6e; border: 1px solid #0c4a6e; }
+.alerta-botones { display: flex; gap: 10px; }
+.alerta-botones .alerta-btn { flex: 1; }
+
+/* ADMIN PANEL */
+#admin-toggle {
+  position: fixed; left: 20px; bottom: 20px; z-index: 101;
+  background: var(--panel); border: 1px solid var(--panel-border);
+  color: var(--texto-muted); border-radius: 50%; width: 48px; height: 48px;
+  font-size: 22px; display: flex; align-items: center; justify-content: center;
+  cursor: pointer; box-shadow: var(--shadow-md); transition: all 0.2s;
+}
+#admin-toggle:hover { transform: scale(1.1) rotate(90deg); color: var(--acento); border-color: var(--acento); }
+#admin {
+  position: fixed; left: 20px; bottom: 80px; z-index: 100;
+  width: 260px; padding: 16px; display: none;
+}
+#admin.visible { display: block; animation: slideUp 0.3s ease-out; }
+#admin h3 { margin: 0 0 8px; font-size: 16px; text-align: center; color: var(--acento); }
+#admin .nota { margin: 0 0 12px; font-size: 11px; text-align: center; opacity: 0.6; line-height: 1.3; }
+#admin .botones { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#admin button { padding: 8px; font-size: 13px; border-radius: 8px; background: rgba(255,255,255,0.05); border: 1px solid var(--panel-border); }
+#admin button:hover { background: rgba(255,255,255,0.1); border-color: var(--secundario); }
+#admin .estado { margin-top: 10px; font-size: 11px; text-align: center; opacity: 0.7; }
+#admin .simular { margin-top: 10px; width: 100%; padding: 10px; font-size: 13px; border-radius: 8px; background: rgba(244,114,182,0.15); border: 1px solid var(--acento); color: var(--acento); }
+#admin .simular:hover { background: rgba(244,114,182,0.25); }
+#admin .simular.activo { background: var(--acento); color: white; }
+#admin .borrar { background: rgba(239,68,68,0.1); border-color: #ef4444; color: #fca5a5; }
+#admin .borrar:hover { background: rgba(239,68,68,0.2); }
+
+/* TOAST NOTIFICATION */
+#toast-container { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 300; pointer-events: none; }
+.toast {
+  background: var(--panel); backdrop-filter: blur(10px); border: 1px solid var(--panel-border);
+  color: var(--texto); padding: 12px 24px; border-radius: 99px; margin-bottom: 10px;
+  box-shadow: var(--shadow-md); font-weight: 600; font-size: 14px;
+  opacity: 0; transform: translateY(-20px); transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  display: flex; align-items: center; gap: 8px; white-space: nowrap;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+
+/* VUELO ANIMACIÓN */
+#vuelo { position: fixed; inset: 0; pointer-events: none; z-index: 50; display: none; align-items: center; justify-content: center; }
+#vuelo.activo { display: flex; }
+#vuelo-estrella {
+  position: absolute; width: 60px; height: 60px;
+  background: radial-gradient(circle at 35% 35%, #fff, #fde68a 40%, #f59e0b 80%, transparent 90%);
+  clip-path: polygon(50% 0, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  filter: drop-shadow(0 0 20px #fbbf24);
+  animation: vueloEstrella 1.4s cubic-bezier(0.2, 0.8, 0.3, 1) forwards;
+}
+@keyframes vueloEstrella {
+  0% { transform: translate(0, 0) scale(0.2) rotate(0deg); opacity: 0; }
+  20% { transform: translate(0, -60px) scale(1.3) rotate(120deg); opacity: 1; }
+  60% { transform: translate(0, -150px) scale(1.1) rotate(260deg); opacity: 1; }
+  100% { transform: translate(0, 200px) scale(0.3) rotate(420deg); opacity: 0; }
+}
+
+/* TEMAS POR MOMENTO */
+body[data-momento="manana"] { --bg-top:#bae6fd; --bg-bot:#fef3c7; --texto:#1e293b; --tarro-borde:rgba(255,255,255,0.6); --tarro-bg:rgba(255,255,255,0.3); --acento:#db2777; --secundario:#0284c7; --panel:rgba(255,255,255,0.6); --panel-border:rgba(0,0,0,0.05); }
+body[data-momento="mediodia"] { --bg-top:#7dd3fc; --bg-bot:#e0f2fe; --texto:#0f172a; --tarro-borde:rgba(255,255,255,0.7); --tarro-bg:rgba(255,255,255,0.4); --acento:#be185d; --secundario:#0369a1; --panel:rgba(255,255,255,0.65); --panel-border:rgba(0,0,0,0.05); }
+body[data-momento="atardecer"] { --bg-top:#fdba74; --bg-bot:#7c2d12; --texto:#fff7ed; --tarro-borde:rgba(255,200,150,0.4); --tarro-bg:rgba(100,50,20,0.2); --acento:#fbbf24; --secundario:#fb923c; --panel:rgba(60,20,10,0.6); --panel-border:rgba(255,255,255,0.1); }
+body[data-momento="noche"] { --bg-top:#0f172a; --bg-bot:#020617; --texto:#f8fafc; --tarro-borde:rgba(148,163,184,0.4); --tarro-bg:rgba(15,23,42,0.3); --acento:#f472b6; --secundario:#38bdf8; --panel:rgba(30,41,59,0.7); --panel-border:rgba(255,255,255,0.08); }
+body[data-momento="madrugada"] { --bg-top:#1e1b4b; --bg-bot:#000000; --texto:#e0e7ff; --tarro-borde:rgba(100,116,139,0.3); --tarro-bg:rgba(10,10,20,0.4); --acento:#a78bfa; --secundario:#818cf8; --panel:rgba(20,20,35,0.8); --panel-border:rgba(255,255,255,0.05); }
+
+body[data-momento="madrugada"] #niebla { opacity: 1; }
+body[data-momento="noche"] #niebla { opacity: 0.4; }
+body[data-momento="noche"] #sol, body[data-momento="madrugada"] #sol { opacity: 0; }
+body[data-momento="manana"] #luna, body[data-momento="mediodia"] #luna { opacity: 0; }
+
+@media (prefers-reduced-motion: reduce) { #vuelo-estrella, #niebla, .alerta-reclamo { animation: none; } }
+
+/* === acabado === */
+h1,h2,.cupon-titulo,.alerta-titulo{font-family:'Fraunces',Georgia,serif}
+h1{font-size:40px}
+#cielo::before{content:"";position:absolute;inset:0;opacity:0;transition:opacity 2s;background-image:radial-gradient(1.5px 1.5px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 110px,#fde68a,transparent),radial-gradient(1px 1px at 150px 60px,#fff,transparent);background-size:190px 170px}
+body[data-momento=noche] #cielo::before,body[data-momento=madrugada] #cielo::before{opacity:.7}
+#tarro-wrap{width:min(300px,100%);height:430px}
+#tapa{position:absolute;top:0;left:17%;right:17%;height:34px;border-radius:12px 12px 6px 6px;z-index:5;background:repeating-linear-gradient(90deg,transparent 0 7px,rgba(80,45,5,.22) 7px 9px),linear-gradient(180deg,#fff0bd,#d9a441 45%,#8a5a14);box-shadow:0 7px 14px rgba(0,0,0,.35),inset 0 2px 1px #fff8}
+#cuello{position:absolute;top:31px;left:20%;right:20%;height:24px;border:2px solid var(--tarro-borde);border-width:0 3px;background:repeating-linear-gradient(180deg,transparent 0 5px,var(--tarro-borde) 5px 8px)}
+#tarro{top:52px;border:3px solid var(--tarro-borde);border-radius:58px 58px 66px 66px;box-shadow:inset 14px 0 24px -12px #fff7,inset -10px 0 22px -12px #fff5,inset 0 -18px 30px -16px #fff6,0 28px 40px -14px var(--tarro-shadow)}
+#tarro::before{top:16%;left:7%;width:13px;height:58%;transform:none;border-radius:20px;background:linear-gradient(#fff9,#fff1);mix-blend-mode:normal;z-index:3}
+canvas#fisica{touch-action:none;cursor:grab}
+#etiqueta{position:absolute;z-index:1;top:30%;left:50%;transform:translateX(-50%) rotate(-3deg);white-space:nowrap;padding:8px 20px;background:#f6e7c1;color:#5b3710;font:700 22px 'Gaegu',cursive;border-radius:6px;outline:1.5px dashed #a8752f;outline-offset:-4px;box-shadow:0 4px 10px #0004;opacity:.85;pointer-events:none}
+#papelito{box-shadow:0 2px 0 #e9d8a0,0 5px 0 #d9c482,0 18px 36px #0006}
+#enviar-tarro{background:linear-gradient(180deg,#ffd978,#f2a93b);border-color:#b7741a;box-shadow:0 4px 0 #a5640f}
+#enviar-tarro:hover{background:linear-gradient(180deg,#ffe29a,#f7b449)}
+#marcador{display:flex;justify-content:space-between;align-items:center;max-width:320px;margin:0 auto;padding:12px 28px;background:var(--panel);border:1px solid var(--panel-border);border-radius:99px;text-align:center}
+#marcador b{display:block;font:700 30px/1 'Fraunces',serif;color:var(--acento)}
+.cupon-card{flex-shrink:0;-webkit-mask:radial-gradient(circle 11px at 0 76px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 76px,#0000 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 11px at 0 76px,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 11px at 100% 76px,#0000 98%,#000) right/51% 100% no-repeat}
+.pasos{display:flex;gap:4px;margin:8px 0 12px}
+.pasos span{flex:1;text-align:center;font-size:11px;font-weight:800;padding-top:8px;border-top:5px solid #78350f30;opacity:.55}
+.pasos span.hecho{border-color:#78350f;opacity:1}
+
+/* === paisaje === */
+#sol,#luna{font-size:0;width:64px;height:64px;border-radius:50%}
+#sol{background:radial-gradient(circle,#fff8d6 30%,#ffc53d);box-shadow:0 0 0 12px #ffd76633,0 0 60px 24px #ffc53d66}
+#luna{background:radial-gradient(circle at 30% 35%,#c9cfe0 0 7px,transparent 8px),radial-gradient(circle at 65% 62%,#c9cfe0 0 10px,transparent 11px),radial-gradient(circle at 62% 24%,#cfd5e6 0 4px,transparent 5px),#f4f6ff;box-shadow:0 0 45px 12px #dbe4ff55}
+.d{position:absolute;line-height:1;user-select:none;animation:var(--a) var(--t,6s) var(--w,0s) infinite linear}
+.noche-d,.dia-d{transition:opacity 1.5s}
+.dia-d,body[data-momento=noche] .noche-d,body[data-momento=madrugada] .noche-d{opacity:1}
+.noche-d,body[data-momento=noche] .dia-d,body[data-momento=madrugada] .dia-d{opacity:0}
+@keyframes titila{50%{opacity:.15;transform:scale(.6)}}
+@keyframes cruza{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+@keyframes cae{from{transform:translateY(-10vh) rotate(0)}to{transform:translate(12vw,110vh) rotate(500deg)}}
+@keyframes sube{from{transform:translateY(0);opacity:0}15%,70%{opacity:.9}to{transform:translateY(-85vh);opacity:0}}
+@keyframes fugaz{0%,88%{opacity:0;transform:translate(0,0) rotate(25deg)}90%{opacity:1}100%{opacity:0;transform:translate(260px,120px) rotate(25deg)}}
+@keyframes mece{50%{transform:translate(18px,-22px) rotate(12deg)}}
+.monte{position:absolute;left:-5%;width:110%;bottom:0;filter:brightness(1)}
+body[data-momento=noche] .monte,body[data-momento=madrugada] .monte{filter:brightness(.45)}
+.luz{position:absolute;width:9px;height:12px;border-radius:50%;animation:titila 2.4s infinite}
+#saludo{text-align:center;margin:0;font:700 19px 'Gaegu',cursive;opacity:.85}
+.boom{position:fixed;z-index:400;pointer-events:none;animation:boom 1.8s ease-out forwards}
+@keyframes boom{to{transform:translate(var(--x),var(--y)) rotate(var(--g)) scale(1.4);opacity:0}}
+@media (prefers-reduced-motion:reduce){.d,.luz,.boom{animation:none}}
+</style>
+</head>
+<body data-momento="noche">
+
+<div id="cielo">
+  <div id="sol" style="top:18%;right:10%">☀️</div>
+  <div id="luna" style="top:14%;left:10%">🌙</div>
+</div>
+<div id="niebla"></div>
+<div id="toast-container"></div>
+
+<main>
+<h1>Nuestro Tarrito</h1>
+<p id="saludo"></p>
+<p id="aviso" style="text-align:center;font-size:14px;opacity:.7"></p>
+
+<div id="login" class="login">
+  <h2>¿Quién entra?</h2>
+  <div id="quien">
+    <button type="button" id="btn-ella">Ariana 💜</button><button type="button" id="btn-el">Fabian 💙</button>
+    
+  </div>
+  <div id="passbox" hidden style="margin-top:15px">
+    <input type="password" id="pass" placeholder="Contraseña secreta...">
+    <input type="text" id="clave" placeholder="Clave del tarro (la misma en los dos)" autocapitalize="off" autocomplete="off">
+    <button id="entrar" type="button">Entrar al tarrito</button>
+    <p id="passerr"></p>
+  </div>
+</div>
+
+<div id="app" hidden>
+  <div id="alertas"></div>
+  <div id="recuento" hidden></div>
+
+  <div id="papelera">
+    <div id="papelito">
+      <span id="papel-fecha"></span>
+      <textarea id="otro" placeholder="¿Qué rutina, tarea o pendiente te saltaste hoy?"></textarea>
+      <button id="enviar-tarro" type="button">✨ Enviar al tarrito</button>
+    </div>
+  </div>
+
+  <div id="tarro-wrap">
+    <div id="tapa"></div><div id="cuello"></div>
+    <div id="tarro">
+      <canvas id="fisica"></canvas>
+      <div id="etiqueta">nuestro tarrito</div>
+    </div>
+  </div>
+
+  <div id="marcador"></div>
+  <div id="cupones-bar">
+    <button type="button" id="btn-mis-cupones">🎟️ Mis cupones <span id="cnt-mis" class="cnt vacio">0</span></button>
+    <button type="button" id="btn-por-cumplir">📥 Para cumplir <span id="cnt-por" class="cnt vacio">0</span></button>
+  </div>
+
+  <p style="text-align:center;margin-top:25px"><button id="salir" type="button">🔄 Cambiar de persona</button></p>
+</div>
+</main>
+
+<div id="vuelo"><div id="vuelo-estrella"></div></div>
+
+<!-- MODAL DE CUPONES -->
+<div id="modal-cupones" class="modal" hidden>
+  <div class="modal-backdrop" data-close-cupon></div>
+  <div class="modal-panel" role="dialog" aria-modal="true">
+    <div class="modal-head">
+      <div class="modal-tabs">
+        <button type="button" id="tab-mis" class="modal-tab activo">Mis cupones</button>
+        <button type="button" id="tab-por" class="modal-tab">Para cumplir</button>
+      </div>
+      <button type="button" class="modal-close" data-close-cupon aria-label="Cerrar">✕</button>
+    </div>
+    <div class="modal-body" id="modal-body"></div>
+  </div>
+</div>
+
+<!-- PANEL ADMIN -->
+<div id="admin">
+  <h3>Panel Admin</h3>
+  <p class="nota">Solo para pruebas. No es necesario en el uso real.</p>
+  <div class="botones">
+    <button type="button" data-forzar="manana">Mañana</button>
+    <button type="button" data-forzar="mediodia">Mediodía</button>
+    <button type="button" data-forzar="atardecer">Atardecer</button>
+    <button type="button" data-forzar="noche">Noche</button>
+    <button type="button" data-forzar="madrugada">Madrugada</button>
+    <button type="button" data-forzar="auto">Auto</button>
+  </div>
+  <button type="button" class="simular" id="simular-estrella">Simular caída de estrella</button>
+  <button type="button" class="simular" id="simular-dia1">Simular cierre de mes</button>
+  <button type="button" class="simular borrar" id="borrar-estrellas">Borrar estrellas y pruebas</button>
+  <input type="text" id="np-ella" placeholder="Nueva contraseña de Ariana">
+  <input type="text" id="np-el" placeholder="Nueva contraseña de Fabian">
+  <button type="button" class="simular" id="cambiar-pass">Cambiar contraseñas</button>
+  <button type="button" class="simular borrar" id="reset-todo">Resetear todo a cero</button>
+  <div class="estado" id="admin-estado"></div>
+</div>
+
+<script>
+(function(){
+"use strict";
+
+// ====== CONFIG ======
+var config = {
+  apiKey:"AIzaSyBQLreq0472h2QaO1knHYDBuBcLk-PqnwU",
+  projectId:"tarro-de-rutinas-y-habitos",
+  appId:"1:273223016151:web:14c35ba9fd97f240839a92"
+};
+var PERSONAS = { el:"Fabian", ella:"Ariana" };
+var CLAVES = { el:"1234", ella:"5678" };
+
+// ====== HELPERS ======
+var $=function(id){return document.getElementById(id)};
+var el=function(tag,texto,props){var e=document.createElement(tag);if(texto)e.textContent=texto;if(props)Object.assign(e,props);return e};
+var dia=function(d){d=d||new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
+var horaActual=function(){return new Date().toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"})};
+var nuevoId=function(){return Date.now()+"-"+Math.random().toString(36).slice(2,8)};
+var leerLocal=function(k){try{return localStorage.getItem(k)}catch(e){return null}};
+var ponerLocal=function(k,v){try{localStorage.setItem(k,v)}catch(e){}};
+var otroDe=function(p){return p==="el"?"ella":"el"};
+
+// Toast Notification System
+function showToast(msg, type) {
+  var container = $("toast-container");
+  var t = el("div", msg, {className: "toast"});
+  if(type === "error") t.style.borderColor = "#ef4444";
+  container.appendChild(t);
+  requestAnimationFrame(() => t.classList.add("show"));
+  setTimeout(() => {
+    t.classList.remove("show");
+    setTimeout(() => t.remove(), 400);
+  }, 3000);
+}
+
+// ====== STATE ======
+var COLORES_NOCHE=["#f472b6","#a78bfa","#38bdf8","#fbbf24","#34d399"];
+var COLORES_DIA=["#fef3c7","#fce7f3","#e0f2fe","#fff7ed","#f0fdf4"];
+var datos={habitos:[],estrellas:[],cupones:[],claves:[]}, resumenCierre="";
+var yo=null;
+var guardar=null, borrar=null, pendiente=null;
+var forzarMomento=null;
+var forzarDia1=false;
+var luciernagas=[];
+var animId=null, particulas=[];
+var spawnNext=false;
+var modalTabActual="mis";
+var listos={estrellas:false,cupones:false}, fisicaLista=false, borradores={}, vistos=null, arrastrada=null;
+
+// Variables para física interactiva
+var tiltX = 0, tiltY = 0; // Inclinación del tarro
+var targetTiltX = 0, targetTiltY = 0;
+
+// ====== MOMENTO DEL DÍA ======
+function calcularMomento(){
+  if(forzarMomento) return forzarMomento;
+  var h=new Date().getHours();
+  if(h>=6&&h<12) return "manana";
+  if(h>=12&&h<17) return "mediodia";
+  if(h>=17&&h<20) return "atardecer";
+  if(h>=2&&h<6) return "madrugada";
+  return "noche";
+}
+function actualizarMomento(){
+  var m=calcularMomento();
+  document.body.dataset.momento=m;
+  var sol=$("sol"), luna=$("luna");
+  sol.style.transform="none"; luna.style.transform="none";
+  if(m==="manana"){
+    sol.style.top="18%"; sol.style.right="10%"; sol.style.left="auto";
+    luna.style.top="14%"; luna.style.left="10%"; luna.style.right="auto";
+  }else if(m==="mediodia"){
+    sol.style.top="4%"; sol.style.right="50%"; sol.style.left="auto";
+    sol.style.transform="translateX(50%)";
+    luna.style.top="14%"; luna.style.left="6%"; luna.style.right="auto";
+  }else if(m==="atardecer"){
+    sol.style.top="40%"; sol.style.left="12%"; sol.style.right="auto";
+    luna.style.top="18%"; luna.style.right="12%"; luna.style.left="auto";
+  }else{
+    sol.style.top="18%"; sol.style.right="10%"; sol.style.left="auto";
+    luna.style.top="14%"; luna.style.left="10%"; luna.style.right="auto";
+  }
+  actualizarEstadoAdmin();
+}
+
+// ====== LUCIÉRNAGAS ======
+function crearLuciernagas(W,H){
+  luciernagas=[];
+  var N=12;
+  for(var i=0;i<N;i++){
+    var dentro=Math.random()<0.75;
+    luciernagas.push({
+      x: dentro ? 30+Math.random()*(W-60) : -20+Math.random()*(W+40),
+      y: dentro ? 30+Math.random()*(H-60) : -20+Math.random()*(H+40),
+      vx:(Math.random()-.5)*2,
+      vy:(Math.random()-.5)*2,
+      fase: Math.random()*Math.PI*2,
+      asustada: 0,
+      timer: Math.random()*2
+    });
+  }
+}
+function actualizarLuciernagas(dt, W, H){
+  for(var i=0;i<luciernagas.length;i++){
+    var l=luciernagas[i];
+    l.timer-=dt;
+    if(l.asustada>0){
+      l.asustada-=dt;
+      var cx=W/2, cy=H/2;
+      var dx=l.x-cx, dy=l.y-cy;
+      var d=Math.hypot(dx,dy)||1;
+      l.vx += (dx/d)*0.8*dt;
+      l.vy += (dy/d)*0.8*dt;
+    }else if(l.timer<=0){
+      l.timer=1.5+Math.random()*3;
+      if(Math.random()<0.6){
+        var tx=W*0.1+Math.random()*W*0.8;
+        var ty=H*0.1+Math.random()*H*0.8;
+        var ddx=tx-l.x, ddy=ty-l.y, dd=Math.hypot(ddx,ddy)||1;
+        l.vx=ddx/dd*1.5;
+        l.vy=ddy/dd*1.5;
+      }else{
+        var ang=Math.random()*Math.PI*2;
+        l.vx=Math.cos(ang)*2;
+        l.vy=Math.sin(ang)*2;
+      }
+    }
+    l.x+=l.vx*dt*18; l.y+=l.vy*dt*18;
+    l.vx*=0.99; l.vy*=0.99;
+    if(l.x<-40){l.x=-40;l.vx*=-0.7}
+    if(l.x>W+40){l.x=W+40;l.vx*=-0.7}
+    if(l.y<-40){l.y=-40;l.vy*=-0.7}
+    if(l.y>H+40){l.y=H+40;l.vy*=-0.7}
+    l.fase += dt*2;
+  }
+}
+function asustarLuciernagas(W,H){
+  for(var i=0;i<luciernagas.length;i++){
+    var l=luciernagas[i];
+    l.asustada=2.5+Math.random()*1.5;
+    var cx=W/2, cy=H/2;
+    var dx=l.x-cx, dy=l.y-cy;
+    var d=Math.hypot(dx,dy)||1;
+    l.vx=(dx/d)*(4+Math.random()*2);
+    l.vy=(dy/d)*(4+Math.random()*2);
+  }
+}
+
+// ====== CONEXIÓN ======
+function usarLocal(msg){
+  if(msg)$("aviso").textContent=msg;
+  try{Object.assign(datos,JSON.parse(leerLocal("tarro"))||{})}catch(e){}
+  if(!Array.isArray(datos.estrellas)) datos.estrellas=[];
+  if(!Array.isArray(datos.cupones)) datos.cupones=[];
+  if(!Array.isArray(datos.habitos)) datos.habitos=[];
+  listos.estrellas=listos.cupones=listos.claves=true;
+  var releer=function(){try{Object.assign(datos,JSON.parse(leerLocal("tarro"))||{})}catch(e){}};
+  window.addEventListener("storage",function(e){if(e.key==="tarro"){releer();pintar()}});
+  var fin=function(){ponerLocal("tarro",JSON.stringify(datos));pintar()};
+  guardar=function(col,id,v){
+    releer();
+    datos[col]=datos[col].filter(function(x){return x.id!==id}).concat([Object.assign({id:id},v)]);
+    fin();
+  };
+  borrar=function(col,id){
+    releer();
+    datos[col]=datos[col].filter(function(x){return x.id!==id});
+    fin();
+  };
+}
+var claveActual=location.hash.slice(1)||leerLocal("clave")||"", conectado=false;
+function conectar(){
+  if(location.protocol==="file:" || !config.projectId){
+    usarLocal("Modo local: los cupones no llegan a otro teléfono. Abre la web publicada con #clave.");
+    return Promise.resolve();
+  }
+  var clave=claveActual;
+  if(!clave){usarLocal("Falta #clave en el enlace: los cupones no llegan al otro teléfono.");return Promise.resolve();}
+  return Promise.all([
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js"),
+    import("https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js")
+  ]).then(function(mods){
+    var initializeApp=mods[0].initializeApp, F=mods[1];
+    var db=F.getFirestore(initializeApp(config));
+    guardar=function(col,id,v){return F.setDoc(F.doc(db,"tarros",clave,col,id),v)};
+    borrar=function(col,id){return F.deleteDoc(F.doc(db,"tarros",clave,col,id))};
+    Object.keys(datos).forEach(function(n){
+      F.onSnapshot(F.collection(db,"tarros",clave,n),{includeMetadataChanges:true},function(s){
+        listos[n]=listos[n]||!s.metadata.fromCache;
+        if(!s.metadata.fromCache) $("aviso").textContent=s.metadata.hasPendingWrites?"Enviando…":"✓ Conectados";
+        datos[n]=s.docs.map(function(d){return Object.assign({id:d.id},d.data())});
+        pintar();
+      },function(){$("aviso").textContent="Sin permiso: revisa la clave."; showToast("Error de conexión", "error");});
+    });
+  }).catch(function(){usarLocal("Error de red. Usando modo local."); showToast("Sin conexión a internet", "error");});
+}
+
+// ====== CUPONES: ESTADO / AYUDA ======
+function estadoCupon(c){
+  if(c.estado) return c.estado;
+  return c.cumplido ? "cumplido" : "creado";
+}
+// Sin señal, Firestore no resuelve hasta reconectar: avisamos y seguimos
+function enviar(col,id,v){
+  return new Promise(function(ok,mal){
+    var t=setTimeout(function(){showToast("Sin señal: se enviará al reconectar");ok()},5000);
+    Promise.resolve(guardar(col,id,v)).then(function(){clearTimeout(t);ok()},function(e){clearTimeout(t);mal(e)});
+  });
+}
+function soltarFoco(){if(document.activeElement)document.activeElement.blur()}
+function actualizarCupon(c, cambios){
+  if(typeof guardar!=="function"){ showToast("Espera un momento, cargando...", "error"); return; }
+  var base={ganador:c.ganador, reto:c.reto, estado:estadoCupon(c)};
+  soltarFoco();
+  delete borradores[c.id];
+  return enviar("cupones", c.id, Object.assign(base,cambios))
+    .then(function(){showToast("Cupón actualizado ✨")})
+    .catch(function(){showToast("No se pudo enviar el cupón. Revisa la conexión.","error")});
+}
+var ORDEN_ESTADO={pendiente:-1,creado:0,reclamado:1,recibido:2,cumplido:3};
+
+// ====== RECUENTO / MES ======
+function esDia1(){
+  if(forzarDia1) return true;
+  return new Date().getDate()===1;
+}
+function mesEvaluado(){
+  if(forzarDia1) return dia(new Date()).slice(0,7);
+  var ayer=new Date(); ayer.setDate(0);
+  return dia(ayer).slice(0,7);
+}
+function delMes(){var m=dia().slice(0,7);return datos.estrellas.filter(function(s){return s.fecha&&s.fecha.slice(0,7)===m})}
+function mesTxt(id){return id.replace(/-prueba.*/," (prueba)")}
+function faltasDe(p,mes){
+  return datos.estrellas.filter(function(s){
+    return !s.feliz && s.email===p && s.fecha && s.fecha.slice(0,7)===mes;
+  }).length;
+}
+function mesCuponPendiente(){
+  if(!listos.estrellas||!listos.cupones) return null;
+  var mes=mesEvaluado();
+  var a=faltasDe("el",mes), b=faltasDe("ella",mes);
+  if(a===b) return null;
+  for(var i=0;i<datos.cupones.length;i++){
+    if(datos.cupones[i].id===mes+(forzarDia1?"-prueba":"")) return null;
+  }
+  return {mes:mes, id:mes+(forzarDia1?"-prueba":""), gana: a<b ? "el" : "ella"};
+}
+function pintarRecuento(){
+  var caja=$("recuento");
+  if(yo&&resumenCierre){caja.hidden=false;caja.style.cssText="padding:14px;text-align:center";caja.replaceChildren(el("b","Cierre de prueba"),el("p",resumenCierre));return}
+  if(!yo || !esDia1()){ caja.hidden=true; caja.replaceChildren(); return; }
+  if(document.activeElement && document.activeElement.tagName==="TEXTAREA" && caja.contains(document.activeElement)) return;
+
+  var mes=mesEvaluado();
+  var a=faltasDe("el",mes), b=faltasDe("ella",mes);
+  caja.hidden=false;
+  caja.replaceChildren();
+  caja.append(el("b","Recuento de "+mes));
+  caja.append(el("p", PERSONAS.ella+": "+b+" falta(s) · "+PERSONAS.el+": "+a+" falta(s)"));
+  if(a===0&&b===0){
+    caja.append(el("p","¡Felicitaciones, ambos cumplieron todo! 🎉"));
+  }else if(a===b){
+    caja.append(el("p","Esta vez empatamos. No hay cupón. 🤝"));
+  }else{
+    var gana=a<b?"el":"ella";
+    caja.append(el("p","Ganó "+PERSONAS[gana]+" (menos faltas): cupón de "+mes+"."));
+  }
+}
+
+// ====== ALERTAS GRANDES ======
+function pintarAlertas(){
+  var caja=$("alertas");
+  if(!caja) return;
+  caja.replaceChildren();
+  if(!yo) return;
+  var pm=mesCuponPendiente();
+  if(pm&&pm.gana===yo){
+    var gm=el("button","🎟️ ¡Ganaste "+pm.mes+"! Escribe el reto",{className:"alerta-btn",type:"button"});
+    gm.addEventListener("click",function(){abrirModalCupones("mis")});caja.append(gm);
+  }
+  datos.cupones.forEach(function(c){
+    var st=estadoCupon(c);
+    if(st==="pendiente" && c.ganador===yo){
+      var g=el("button","🎟️ ¡Ganaste! Escribe el reto",{className:"alerta-btn",type:"button"});
+      g.addEventListener("click",function(){abrirModalCupones("mis")});
+      caja.append(g);
+    }
+    if(st==="reclamado" && c.ganador!==yo){
+      var a=el("div","",{className:"alerta-reclamo"});
+      a.append(el("div","🎟️ ¡"+PERSONAS[c.ganador]+" te envió un cupón!",{className:"alerta-titulo"}));
+      a.append(el("div","Cupón de "+mesTxt(c.id),{className:"alerta-meta"}));
+      a.append(el("p",c.reto,{className:"alerta-reto"}));
+      var btn=el("button","✅ RECIBIDO",{className:"alerta-btn",type:"button"});
+      btn.addEventListener("click", function(){ actualizarCupon(c,{estado:"recibido"}); });
+      a.append(btn);
+      caja.append(a);
+    }
+    if(st==="recibido" && c.ganador===yo){
+      var a2=el("div","",{className:"alerta-reclamo alerta-cumplir"});
+      var rec=otroDe(c.ganador);
+      a2.append(el("div","🏆 "+PERSONAS[rec]+" recibió tu cupón de "+mesTxt(c.id),{className:"alerta-titulo"}));
+      a2.append(el("p",c.reto,{className:"alerta-reto"}));
+      a2.append(el("div","¿Ya cumplió el reto?",{className:"alerta-meta"}));
+      var row=el("div","",{className:"alerta-botones"});
+      var bSi=el("button","Sí, cumplió ✔",{className:"alerta-btn",type:"button"});
+      bSi.addEventListener("click", function(){ actualizarCupon(c,{estado:"cumplido"}); });
+      var bNo=el("button","Aún no",{className:"alerta-btn alerta-btn-sec",type:"button"});
+      bNo.addEventListener("click", function(){ showToast("Ok, queda pendiente."); });
+      row.append(bSi,bNo);
+      a2.append(row);
+      caja.append(a2);
+    }
+  });
+}
+
+// ====== TARJETAS DE CUPÓN ======
+function crearCardCupon(c){
+  var st=estadoCupon(c);
+  var gana=c.ganador;
+  var esMio=(gana===yo);
+  var otro=otroDe(gana);
+
+  var card=el("div","",{className:"cupon-card estado-"+st});
+
+  var top=el("div","",{className:"cupon-top"});
+  top.append(el("span","🎟️",{className:"cupon-icono"}));
+  var t=el("div");
+  t.append(el("div","CUPÓN",{className:"cupon-titulo"}));
+  t.append(el("div",mesTxt(c.id),{className:"cupon-mes"}));
+  top.append(t);
+  top.append(el("span",PERSONAS[gana],{className:"cupon-ganador"}));
+  card.append(top);
+  card.append(el("div","",{className:"cupon-perforacion"}));
+
+  var cuerpo=el("div","",{className:"cupon-cuerpo"});
+  card.append(cuerpo);
+
+  function renderCuerpo(){
+    cuerpo.replaceChildren();
+    cuerpo.append(el("p",c.reto,{className:"cupon-reto"}));
+
+    var badges={
+      creado:"Guardado, sin enviar",
+      reclamado:"Enviado, falta que lo reciba",
+      recibido:"Recibido · pendiente de cumplir",
+      cumplido:"Cumplido ✔"
+    };
+    var pasos=el("div","",{className:"pasos"});
+    ["Creado","Enviado","Recibido","Cumplido"].forEach(function(n,i){pasos.append(el("span",n,{className:i<=ORDEN_ESTADO[st]?"hecho":""}))});
+    cuerpo.append(pasos);
+
+    var acc=el("div","",{className:"cupon-acciones"});
+    cuerpo.append(acc);
+
+    if(esMio){
+      if(st==="creado"){
+        var bEdit=el("button","✏️ Editar reto",{type:"button"});
+        bEdit.addEventListener("click", abrirEdicion);
+        var bRecl=el("button","📨 Enviar cupón",{type:"button"});
+        bRecl.addEventListener("click", function(){ actualizarCupon(c,{estado:"reclamado"}); });
+        acc.append(bEdit,bRecl);
+      }else if(st==="reclamado"){
+        acc.append(el("span","Esperando que "+PERSONAS[otro]+" lo reciba...",{className:"cupon-espera"}));
+      }else if(st==="recibido"){
+        acc.append(el("p","¿"+PERSONAS[otro]+" cumplió el cupón?",{className:"cupon-pregunta"}));
+        var bSi=el("button","Sí, cumplió ✔",{type:"button"});
+        bSi.addEventListener("click", function(){ actualizarCupon(c,{estado:"cumplido"}); });
+        var bNo=el("button","Aún no",{type:"button"});
+        bNo.addEventListener("click", function(){ showToast("Ok, queda pendiente."); });
+        acc.append(bSi,bNo);
+      }else{
+        acc.append(el("span","Este cupón ya fue cumplido 🏆",{className:"cupon-espera"}));
+      }
+    }else{
+      if(st==="reclamado"){
+        var bRec=el("button","✅ Recibido",{type:"button"});
+        bRec.addEventListener("click", function(){ actualizarCupon(c,{estado:"recibido"}); });
+        acc.append(bRec);
+      }else if(st==="creado"){
+        acc.append(el("span","Pendiente de que "+PERSONAS[gana]+" lo envíe",{className:"cupon-espera"}));
+      }else if(st==="recibido"){
+        acc.append(el("span","Esperando a que "+PERSONAS[gana]+" confirme si cumpliste",{className:"cupon-espera"}));
+      }else{
+        acc.append(el("span","Cumplido 🏆",{className:"cupon-espera"}));
+      }
+    }
+  }
+
+  function abrirEdicion(){
+    cuerpo.replaceChildren();
+    var ta=el("textarea","",{className:"cupon-editor"});
+    ta.value=borradores[c.id]||c.reto;
+    ta.oninput=function(){borradores[c.id]=ta.value};
+    var row=el("div","",{className:"cupon-acciones"});
+    var bG=el("button","Guardar",{type:"button"});
+    bG.addEventListener("click", function(){
+      var txt=ta.value.trim();
+      if(!txt) return showToast("Escribe el reto", "error");
+      actualizarCupon(c,{reto:txt});
+    });
+    var bC=el("button","Cancelar",{type:"button"});
+    bC.addEventListener("click", renderCuerpo);
+    row.append(bG,bC);
+    cuerpo.append(ta,row);
+    ta.focus();
+  }
+
+  renderCuerpo();
+  return card;
+}
+
+function crearCardNuevoCupon(pend){
+  var card=el("div","",{className:"cupon-card cupon-nuevo"});
+  card.append(el("div","🎟️ ¡Ganaste el cupón de "+pend.mes+"!",{className:"cupon-titulo"}));
+  card.append(el("p","Escribe el reto para "+PERSONAS[otroDe(pend.gana)]+":",{className:"cupon-espera"}));
+  var ta=el("textarea","",{className:"cupon-editor",placeholder:"Escribe el reto..."});
+  ta.value=borradores[pend.id]||"";
+  ta.oninput=function(){borradores[pend.id]=ta.value};
+  var btn=el("button","Guardar cupón 💾",{className:"cupon-enviar",type:"button"});
+  btn.addEventListener("click", function(){
+    var txt=ta.value.trim();
+    if(!txt) return showToast("Escribe el reto primero", "error");
+    if(typeof guardar!=="function"){ showToast("Espera un momento, cargando...", "error"); return; }
+    btn.disabled=true; soltarFoco();
+    enviar("cupones", pend.id, {ganador:yo, reto:txt, estado:"creado"}).then(function(){
+      delete borradores[pend.id];
+      showToast("Cupón guardado 💾 Envíalo cuando quieras");
+      renderModalBody();
+    }).catch(function(){btn.disabled=false;showToast("No se pudo crear el cupón","error")});
+  });
+  card.append(ta,btn);
+  return card;
+}
+
+// ====== MODAL DE CUPONES ======
+function abrirModalCupones(tab){
+  modalTabActual = (tab==="por") ? "por" : "mis";
+  actualizarTabsModal();
+  renderModalBody();
+  $("modal-cupones").hidden=false;
+  document.body.style.overflow="hidden";
+}
+function cerrarModalCupones(){
+  $("modal-cupones").hidden=true;
+  document.body.style.overflow="";
+}
+function actualizarTabsModal(){
+  $("tab-mis").classList.toggle("activo", modalTabActual==="mis");
+  $("tab-por").classList.toggle("activo", modalTabActual==="por");
+}
+function modalTieneFocoEdicion(){
+  var b=$("modal-body");
+  return b && b.contains(document.activeElement) && document.activeElement.tagName==="TEXTAREA";
+}
+function renderModalBody(){
+  var body=$("modal-body");
+  body.replaceChildren();
+  if(modalTabActual==="mis") renderMisCupones(body);
+  else renderPorCumplir(body);
+}
+function renderMisCupones(body){
+  var pend=mesCuponPendiente();
+  if(pend && pend.gana===yo){
+    body.append(crearCardNuevoCupon(pend));
+  }else if(pend && pend.gana!==yo){
+    var info=el("div","",{className:"cupon-info"});
+    info.append(el("div","🎟️ "+PERSONAS[pend.gana]+" ganó el cupón de "+pend.mes));
+    info.append(el("p","Esperando a que "+PERSONAS[pend.gana]+" lo escriba...",{className:"cupon-espera"}));
+    body.append(info);
+  }
+  var mias=datos.cupones.filter(function(c){return c.ganador===yo}).sort(function(x,y){
+    var ox=ORDEN_ESTADO[estadoCupon(x)]; var oy=ORDEN_ESTADO[estadoCupon(y)];
+    if(ox===undefined) ox=9; if(oy===undefined) oy=9;
+    if(ox!==oy) return ox-oy;
+    return (y.id||"").localeCompare(x.id||"");
+  });
+  if(mias.length){
+    body.append(el("div","Mis cupones ganados",{className:"modal-subtitulo"}));
+    mias.forEach(function(c){ body.append(estadoCupon(c)==="pendiente"?crearCardNuevoCupon({mes:mesTxt(c.id),id:c.id,gana:yo}):crearCardCupon(c)); });
+  }else if(!pend || pend.gana!==yo){
+    body.append(el("p","Aún no has ganado cupones.",{className:"cupon-espera"}));
+  }
+}
+function renderPorCumplir(body){
+  var lista=datos.cupones.filter(function(c){
+    var st=estadoCupon(c);
+    return c.ganador!==yo && (st==="reclamado"||st==="recibido");
+  }).sort(function(x,y){
+    var ox=ORDEN_ESTADO[estadoCupon(x)]; var oy=ORDEN_ESTADO[estadoCupon(y)];
+    if(ox===undefined) ox=9; if(oy===undefined) oy=9;
+    if(ox!==oy) return ox-oy;
+    return (y.id||"").localeCompare(x.id||"");
+  });
+  if(!lista.length){
+    body.append(el("p","No tienes cupones pendientes por cumplir.",{className:"cupon-espera"}));
+    return;
+  }
+  lista.forEach(function(c){ body.append(crearCardCupon(c)); });
+}
+function actualizarContadoresCupones(){
+  var mis=0;
+  for(var i=0;i<datos.cupones.length;i++) if(datos.cupones[i].ganador===yo) mis++;
+  var pend=mesCuponPendiente();
+  if(pend && pend.gana===yo) mis++;
+  var por=0;
+  for(var j=0;j<datos.cupones.length;j++){
+    var c=datos.cupones[j];
+    var st=estadoCupon(c);
+    if(c.ganador!==yo && (st==="reclamado"||st==="recibido")) por++;
+  }
+  var cm=$("cnt-mis"), cp=$("cnt-por");
+  if(cm){ cm.textContent=mis; cm.classList.toggle("vacio", mis===0); }
+  if(cp){ cp.textContent=por; cp.classList.toggle("vacio", por===0); }
+}
+
+// ====== PINTAR GENERAL ======
+function actualizarFechaPapel(){
+  var ahora=new Date();
+  $("papel-fecha").textContent=PERSONAS[yo]+" · "+dia(ahora)+" · "+horaActual();
+}
+function pintar(){
+  var logueado=!!yo;
+  $("login").hidden=logueado;
+  $("app").hidden=!logueado;
+  if(!logueado){
+    cancelAnimationFrame(animId);
+    animId=null;
+    if(!$("modal-cupones").hidden) cerrarModalCupones();
+    return;
+  }
+  if(listos.cupones){
+    datos.cupones.forEach(function(c){
+      var s=estadoCupon(c);
+      if(vistos && vistos[c.id]!==s){
+        if(s==="reclamado"&&c.ganador!==yo) showToast("🎟️ Te llegó un cupón");
+        if(s==="recibido"&&c.ganador===yo) showToast("📬 Recibieron tu cupón");
+      }
+    });
+    vistos={};datos.cupones.forEach(function(c){vistos[c.id]=estadoCupon(c)});
+  }
+  var hoy=dia().slice(0,7);
+  $("marcador").innerHTML="<div><b>"+faltasDe("ella",hoy)+"</b>Ariana</div><small>faltas este mes</small><div><b>"+faltasDe("el",hoy)+"</b>Fabian</div>";
+  actualizarFechaPapel();
+  pintarAlertas();
+  pintarRecuento();
+  actualizarContadoresCupones();
+  if(!$("modal-cupones").hidden && !modalTieneFocoEdicion()){
+    renderModalBody();
+  }
+  iniciarFisica();
+}
+
+// ====== FÍSICA INTERACTIVA ======
+var sprites={};
+function sprite(color,feliz){
+  if(feliz){
+    if(sprites.feliz) return sprites.feliz;
+    var f=document.createElement("canvas");f.width=f.height=160;
+    var y=f.getContext("2d");y.translate(80,80);y.beginPath();
+    for(var j=0;j<10;j++){var w=j%2?34:60,b=Math.PI/5*j-Math.PI/2;y.lineTo(Math.cos(b)*w,Math.sin(b)*w)}
+    y.closePath();y.lineJoin="round";y.lineWidth=13;y.shadowColor="#fff3a0";y.shadowBlur=20;
+    var o=y.createRadialGradient(-10,-16,4,0,0,66);o.addColorStop(0,"#fff");o.addColorStop(.4,"#ffe66b");o.addColorStop(1,"#ffb01f");
+    y.strokeStyle=y.fillStyle=o;y.stroke();y.fill();y.fill();y.shadowBlur=0;
+    y.strokeStyle="#5a2d0c";y.lineWidth=4;y.lineCap="round";
+    [-13,13].forEach(function(e){y.beginPath();y.arc(e,1,6,Math.PI*1.1,Math.PI*1.9);y.stroke()});
+    y.fillStyle="#8c2f39";y.beginPath();y.arc(0,8,11,0,Math.PI);y.fill();
+    y.fillStyle="#ff6f91aa";[-24,24].forEach(function(e){y.beginPath();y.arc(e,10,6,0,7);y.fill()});
+    return sprites.feliz=f;
+  }
+  if(sprites[color]) return sprites[color];
+  var c=document.createElement("canvas");c.width=c.height=160;
+  var x=c.getContext("2d");x.translate(80,80);
+  x.beginPath();
+  for(var i=0;i<10;i++){var q=i%2?33:58,a=Math.PI/5*i-Math.PI/2;x.lineTo(Math.cos(a)*q,Math.sin(a)*q)}
+  x.closePath();x.lineJoin="round";
+  x.shadowColor=color;x.shadowBlur=18;x.strokeStyle=x.fillStyle=color;x.lineWidth=14;x.stroke();x.fill();
+  x.shadowBlur=0;
+  var g=x.createRadialGradient(-18,-24,2,0,0,66);
+  g.addColorStop(0,"rgba(255,255,255,.95)");g.addColorStop(.45,"rgba(255,255,255,.15)");g.addColorStop(1,"rgba(90,40,90,.3)");
+  x.fillStyle=g;x.fill();
+  x.fillStyle=x.strokeStyle="#33254d";x.lineWidth=3;x.lineCap="round";
+  [-12,12].forEach(function(e){x.beginPath();x.arc(e,-2,4.5,0,7);x.fill();x.beginPath();x.moveTo(e*1.6,-11);x.lineTo(e*.6,-15);x.stroke()});
+  x.beginPath();x.arc(0,19,8,Math.PI*1.15,Math.PI*1.85);x.stroke();
+  x.fillStyle="#38bdf8";x.beginPath();x.arc(-15,9,3.5,0,7);x.fill();
+  return sprites[color]=c;
+}
+function iniciarFisica(){
+  cancelAnimationFrame(animId);
+  var wrap=$("tarro"), canvas=$("fisica"), ctx=canvas.getContext("2d");
+  var W=wrap.clientWidth||296, H=wrap.clientHeight||386, dpr=window.devicePixelRatio||1;
+  canvas.width=W*dpr; canvas.height=H*dpr; ctx.scale(dpr,dpr);
+  var lista=delMes(), n=lista.length, R0=Math.max(11,Math.min(25,Math.sqrt(W*H*.45/(Math.PI*(n||1)))));
+  var previas={}; particulas.forEach(function(p){previas[p.id]=p});
+  particulas=lista.map(function(s){
+    var p=previas[s.id];
+    if(!p){
+      var arriba=fisicaLista;
+      p={id:s.id,x:arriba?W/2+Math.random()*20-10:30+Math.random()*(W-60),y:arriba?30:H*.45+Math.random()*H*.45,
+        vx:(Math.random()-.5)*3,vy:0,ang:Math.random()-.5,va:(Math.random()-.5)*.15,k:.92+Math.random()*.16};
+    }
+    if(!previas[s.id]&&s.feliz&&fisicaLista) setTimeout(function(){celebrar()},100);
+    p.s=s; p.r=R0*p.k*(s.feliz?1.55:1); return p;
+  });
+  if(listos.estrellas) fisicaLista=true;
+
+  function paredes(p){
+    var r=p.r*.92, rc=62, rebote=.42;
+    if(p.x<r){p.x=r;p.vx=Math.abs(p.vx)*rebote}
+    if(p.x>W-r){p.x=W-r;p.vx=-Math.abs(p.vx)*rebote}
+    if(p.y<r){p.y=r;p.vy=Math.abs(p.vy)*rebote}
+    if(p.y>H-r){p.y=H-r;p.vy=p.vy>1?-p.vy*rebote:0;p.vx*=.96;p.va=p.va*.8+p.vx/r*.2}
+    var cx=p.x<rc?rc:(p.x>W-rc?W-rc:0);
+    if(cx&&p.y>H-rc){
+      var dx=p.x-cx,dy=p.y-(H-rc),d=Math.hypot(dx,dy),m=rc-r;
+      if(d>m){var nx=dx/d,ny=dy/d,v=p.vx*nx+p.vy*ny;p.x=cx+nx*m;p.y=H-rc+ny*m;if(v>0){p.vx-=1.4*v*nx;p.vy-=1.4*v*ny}}
+    }
+  }
+  function paso(h){
+    particulas.forEach(function(p){
+      if(p===arrastrada) return;
+      p.vy+=.28*h; p.vx+=tiltX*.008*h;
+      p.vx*=.995; p.vy*=.995; p.va*=.98;
+      p.va-=Math.sin(p.ang)*.004*h;
+      p.x+=p.vx*h; p.y+=p.vy*h; p.ang+=p.va*h;
+    });
+    for(var i=0;i<particulas.length;i++){
+      for(var j=i+1;j<particulas.length;j++){
+        var a=particulas[i],b=particulas[j],dx=b.x-a.x,dy=b.y-a.y,m=(a.r+b.r)*.86,d=Math.hypot(dx,dy)||.01;
+        if(d>=m) continue;
+        var nx=dx/d,ny=dy/d,o=(m-d)*.5,v=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+        var wa=a===arrastrada?0:1,wb=b===arrastrada?0:1;
+        a.x-=nx*o*wa;a.y-=ny*o*wa;b.x+=nx*o*wb;b.y+=ny*o*wb;
+        if(v<0){var k=-v*.65;a.vx-=nx*k*wa;a.vy-=ny*k*wa;b.vx+=nx*k*wb;b.vy+=ny*k*wb}
+      }
+      paredes(particulas[i]);
+    }
+  }
+  var ultimo=performance.now();
+  function loop(now){
+    var dt=Math.max(0,Math.min(2.5,(now-ultimo)/16.67)); ultimo=now;
+    var momento=document.body.dataset.momento;
+    tiltX+=(targetTiltX-tiltX)*.1; tiltY+=(targetTiltY-tiltY)*.1;
+    wrap.style.transform="rotateX("+tiltY+"deg) rotateY("+tiltX+"deg)";
+    for(var q=0;q<3;q++) paso(dt/3);
+    ctx.clearRect(0,0,W,H);
+    particulas.forEach(function(p){
+      var t=p.r*2.75;
+      if(p.s.feliz){ctx.save();ctx.shadowColor="#ffe66b";ctx.shadowBlur=30+12*Math.sin(now/250);ctx.drawImage(sprite("",true),p.x-t/2,p.y-t/2,t,t);ctx.restore();return}
+      ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.ang);ctx.drawImage(sprite(p.s.color),-t/2,-t/2,t,t);ctx.restore();
+    });
+    if(momento!=="noche"&&momento!=="madrugada"){luciernagas=[]}
+    else{
+      if(!luciernagas.length) crearLuciernagas(W,H);
+      actualizarLuciernagas(dt/60,W,H);
+      for(var i=0;i<luciernagas.length;i++){
+        var l=luciernagas[i];
+        var radio=3+Math.sin(l.fase)*0.8;
+        var op=0.55+0.45*Math.abs(Math.sin(l.fase*2));
+        ctx.save();
+        ctx.globalAlpha=op;
+        var g=ctx.createRadialGradient(l.x,l.y,0,l.x,l.y,radio*4);
+        g.addColorStop(0,"rgba(255,255,200,1)");
+        g.addColorStop(0.35,"rgba(255,230,100,.85)");
+        g.addColorStop(1,"rgba(255,200,50,0)");
+        ctx.fillStyle=g;
+        ctx.beginPath();
+        ctx.arc(l.x,l.y,radio*4,0,Math.PI*2);
+        ctx.fill();
+        ctx.restore();
+      }
+    }
+
+    animId=requestAnimationFrame(loop);
+  }
+  animId=requestAnimationFrame(loop);
+}
+
+// Agarrar, lanzar y sacudir
+(function(){
+  var c=$("fisica");
+  function pos(e){var r=c.getBoundingClientRect();return{x:(e.clientX-r.left)*c.clientWidth/r.width,y:(e.clientY-r.top)*c.clientHeight/r.height}}
+  c.addEventListener("pointerdown",function(e){
+    var m=pos(e);
+    arrastrada=particulas.find(function(p){return Math.hypot(p.x-m.x,p.y-m.y)<p.r*1.2})||null;
+    if(arrastrada){c.setPointerCapture(e.pointerId);arrastrada.vx=arrastrada.vy=0}
+    else particulas.forEach(function(p){p.vy-=3+Math.random()*5;p.vx+=(Math.random()-.5)*6;p.va+=(Math.random()-.5)*.3});
+  });
+  c.addEventListener("pointermove",function(e){
+    if(!arrastrada) return;
+    var m=pos(e),p=arrastrada;
+    p.vx=Math.max(-12,Math.min(12,m.x-p.x));p.vy=Math.max(-12,Math.min(12,m.y-p.y));p.x=m.x;p.y=m.y;
+  });
+  ["pointerup","pointercancel"].forEach(function(n){c.addEventListener(n,function(){arrastrada=null})});
+})();
+
+// ====== INTERACCIÓN CON EL TARRO (MOUSE/TOUCH) ======
+var tarroWrap = $("tarro-wrap");
+if(tarroWrap) {
+  tarroWrap.addEventListener("mousemove", function(e) {
+    var rect = tarroWrap.getBoundingClientRect();
+    var x = e.clientX - rect.left - rect.width / 2;
+    var y = e.clientY - rect.top - rect.height / 2;
+    targetTiltX = (x / rect.width) * 7; // Max 20deg
+    targetTiltY = -(y / rect.height) * 7;
+  });
+  tarroWrap.addEventListener("mouseleave", function() {
+    targetTiltX = 0;
+    targetTiltY = 0;
+  });
+  // Soporte táctil básico
+  tarroWrap.addEventListener("touchmove", function(e) {
+    var rect = tarroWrap.getBoundingClientRect();
+    var touch = e.touches[0];
+    var x = touch.clientX - rect.left - rect.width / 2;
+    var y = touch.clientY - rect.top - rect.height / 2;
+    targetTiltX = (x / rect.width) * 7;
+    targetTiltY = -(y / rect.height) * 7;
+  }, {passive: true});
+  tarroWrap.addEventListener("touchend", function() {
+    targetTiltX = 0;
+    targetTiltY = 0;
+  });
+}
+
+// ====== LOGIN ======
+function passDe(p){
+  var d=datos.claves.find(function(x){return x.id===p});
+  if(d){ponerLocal("pass_"+p,d.pass);return d.pass}
+  return (!listos.claves&&leerLocal("pass_"+p))||CLAVES[p];
+}
+function elegir(p){
+  pendiente=p;
+  $("passbox").hidden=false;
+  $("pass").value=""; $("passerr").textContent="";
+  $("clave").value=claveActual; $("clave").hidden=location.protocol==="file:";
+  $("pass").focus();
+}
+$("btn-el").addEventListener("click", function(){elegir("el")});
+$("btn-ella").addEventListener("click", function(){elegir("ella")});
+$("entrar").addEventListener("click", function(){
+  if(!pendiente) return;
+  if(location.protocol!=="file:"){
+    var k=$("clave").value.trim();
+    if(k.length<8||k.indexOf("/")>=0){$("passerr").textContent="La clave del tarro necesita 8 caracteres o más, sin /";return}
+    ponerLocal("clave",k);
+    if(conectado&&k!==claveActual){history.replaceState(null,"","#"+k);location.reload();return}
+    claveActual=k;
+    if(!conectado){conectado=true;conectar().then(pintar)}
+  }
+  var intentos=0, quien=pendiente, escrita=$("pass").value;
+  (function comprobar(){
+  if(location.protocol!=="file:"&&!listos.claves&&intentos++<16){$("passerr").textContent="Conectando…";setTimeout(comprobar,500);return}
+  if(pendiente!==quien) return;
+  if(escrita!==passDe(quien)){
+    $("passerr").textContent="Contraseña incorrecta";
+    showToast("Contraseña incorrecta", "error");
+    return;
+  }
+  yo=pendiente; $("passbox").hidden=true; 
+  showToast("¡Hola, "+PERSONAS[yo]+"! 👋");
+  $("passerr").textContent="";
+  pintar();
+  })();
+});
+$("pass").addEventListener("keydown", function(e){if(e.key==="Enter")$("entrar").click()});
+$("salir").addEventListener("click", function(){yo=null;resumenCierre="";$("admin").classList.remove("visible");pintar()});
+
+// ====== ENVIAR AL TARRO ======
+$("enviar-tarro").addEventListener("click", function(){
+  if(typeof guardar!=="function"){ showToast("Espera un momento, cargando...", "error"); return; }
+  var texto=$("otro").value.trim();
+  if(!texto) return showToast("Escribe qué te saltaste primero", "error");
+  $("enviar-tarro").disabled=true;
+  var autor=yo;
+  var m=document.body.dataset.momento;
+  var paleta=(m==="noche"||m==="madrugada")?COLORES_NOCHE:COLORES_DIA;
+
+  var vuelo=$("vuelo"), estrella=$("vuelo-estrella");
+  vuelo.classList.add("activo");
+  estrella.style.animation="none"; void estrella.offsetWidth;
+  estrella.style.animation="vueloEstrella 1.4s cubic-bezier(.2,.8,.3,1) forwards";
+  setTimeout(function(){
+    vuelo.classList.remove("activo");
+    enviar("estrellas",nuevoId(),{
+      fecha:dia(),
+      hora:horaActual(),
+      email:autor,
+      feliz:/^(te amo|fabian|ariana)$/.test(texto.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/\s+/g," ")),
+      rutina:texto,
+      color:paleta[Math.floor(Math.random()*paleta.length)]
+    }).then(function(){
+      $("otro").value="";
+      var wrap=$("tarro");
+      asustarLuciernagas(wrap.clientWidth||300, wrap.clientHeight||400);
+      $("enviar-tarro").disabled=false;
+      showToast("¡Estrella enviada al tarrito! ✨");
+    }).catch(function(){
+      spawnNext=false;
+      showToast("No se pudo guardar, inténtalo otra vez", "error");
+      $("enviar-tarro").disabled=false;
+    });
+  }, 1400);
+});
+
+// ====== MODAL EVENTOS ======
+$("btn-mis-cupones").addEventListener("click", function(){ abrirModalCupones("mis"); });
+$("btn-por-cumplir").addEventListener("click", function(){ abrirModalCupones("por"); });
+$("tab-mis").addEventListener("click", function(){ modalTabActual="mis"; actualizarTabsModal(); renderModalBody(); });
+$("tab-por").addEventListener("click", function(){ modalTabActual="por"; actualizarTabsModal(); renderModalBody(); });
+var closers=document.querySelectorAll("[data-close-cupon]");
+for(var q=0;q<closers.length;q++) closers[q].addEventListener("click", cerrarModalCupones);
+window.addEventListener("keydown", function(e){
+  if(e.key==="Escape" && $("modal-cupones") && !$("modal-cupones").hidden) cerrarModalCupones();
+});
+
+// ====== PANEL ADMINISTRADOR (SOLO PRUEBAS) ======
+(function(){
+  var panel=$("admin");
+  $("otro").addEventListener("input",function(){
+    if(this.value.trim().toLowerCase()==="admin"){panel.classList.toggle("visible");this.value=""}
+  });
+
+  var buffer="";
+  window.addEventListener("keydown", function(e){
+    var t=e.target;
+    if(t && (t.tagName==="INPUT" || t.tagName==="TEXTAREA")) return;
+    if(e.key && e.key.length===1){
+      buffer=(buffer+e.key.toLowerCase()).slice(-5);
+      if(buffer==="admin"){
+        panel.classList.toggle("visible");
+        buffer="";
+        showToast("Panel Admin activado ⚙️");
+      }
+    }
+  });
+
+  var botones=document.querySelectorAll("#admin [data-forzar]");
+  for(var i=0;i<botones.length;i++){
+    botones[i].addEventListener("click", function(){
+      var v=this.getAttribute("data-forzar");
+      forzarMomento=(v==="auto")?null:v;
+      actualizarMomento();
+      showToast("Momento cambiado: " + (forzarMomento || "Auto"));
+    });
+  }
+
+  $("simular-estrella").addEventListener("click", function(){
+    if(typeof guardar!=="function"){ showToast("Espera un momento, cargando...", "error"); return; }
+    var m=document.body.dataset.momento;
+    var paleta=(m==="noche"||m==="madrugada")?COLORES_NOCHE:COLORES_DIA;
+    spawnNext=true;
+    Promise.resolve(guardar("estrellas",nuevoId(),{
+      fecha:dia(),
+      hora:horaActual(),
+      email:yo||"el",
+      rutina:"(simulación de estrella)",
+      color:paleta[Math.floor(Math.random()*paleta.length)]
+    })).then(function(){
+      var wrap=$("tarro");
+      asustarLuciernagas(wrap.clientWidth||300, wrap.clientHeight||400);
+      showToast("Estrella simulada añadida");
+    }).catch(function(){
+      spawnNext=false;
+      showToast("No se pudo simular la estrella", "error");
+    });
+  });
+
+  $("reset-todo").addEventListener("click",function(){
+    if(!listos.estrellas||!listos.cupones) return showToast("Espera, aún está cargando","error");
+    if(!confirm("¿Borrar TODAS las estrellas y TODOS los cupones de los dos? No se puede deshacer.")) return;
+    var cosas=[];
+    ["estrellas","cupones"].forEach(function(col){datos[col].forEach(function(x){cosas.push([col,x.id])})});
+    resumenCierre="";borradores={};vistos={};
+    Promise.all(cosas.map(function(c){return Promise.resolve(borrar(c[0],c[1]))}))
+      .then(function(){pintar();showToast("Todo en cero")})
+      .catch(function(){showToast("No se pudo borrar todo","error")});
+  });
+
+  $("cambiar-pass").addEventListener("click",function(){
+    var nuevas=["el","ella"].map(function(p){return [p,$("np-"+p).value.trim()]}).filter(function(x){return x[1]});
+    if(!nuevas.length||nuevas.some(function(x){return x[1].length<4})) return showToast("Mínimo 4 caracteres","error");
+    Promise.all(nuevas.map(function(x){ponerLocal("pass_"+x[0],x[1]);return enviar("claves",x[0],{pass:x[1]})})).then(function(){
+      $("np-el").value=$("np-ella").value="";showToast("Contraseña cambiada");
+    }).catch(function(){showToast("No se pudo cambiar","error")});
+  });
+
+  $("simular-dia1").addEventListener("click",function(){
+    if(!listos.estrellas||!listos.cupones) return showToast("Espera, aún está cargando","error");
+    var mes=dia().slice(0,7), a=faltasDe("el",mes), b=faltasDe("ella",mes);
+    if(!confirm("¿Cerrar el mes como prueba? Se vaciará el tarro.")) return;
+    var gana=a===b?null:(a<b?"el":"ella");
+    resumenCierre="Ariana: "+b+" · Fabian: "+a+". "+(gana?"Ganó "+PERSONAS[gana]+" (menos estrellas).":"Empate, no hay cupón.");
+    if(gana) enviar("cupones",mes+"-prueba-"+Date.now(),{ganador:gana,reto:"",estado:"pendiente"});
+    delMes().forEach(function(s){borrar("estrellas",s.id)});
+    showToast(resumenCierre);
+    pintar();
+  });
+
+  $("borrar-estrellas").addEventListener("click", function(){
+    if(typeof borrar!=="function"){ showToast("Espera un momento, cargando...", "error"); return; }
+    datos.cupones.filter(function(c){return /-prueba/.test(c.id)}).forEach(function(c){borrar("cupones",c.id)});
+    if(!datos.estrellas.length){ showToast("No hay estrellas para borrar"); return; }
+    if(!confirm("¿Borrar TODAS las estrellas del tarro? ("+datos.estrellas.length+")")) return;
+    var copia=datos.estrellas.slice();
+    var promesas=copia.map(function(s){
+      return Promise.resolve(borrar("estrellas", s.id));
+    });
+    Promise.all(promesas).then(function(){
+      showToast("Todas las estrellas han sido borradas");
+    }).catch(function(){
+      showToast("Hubo un problema al borrar algunas estrellas", "error");
+    });
+  });
+})();
+
+function actualizarEstadoAdmin(){
+  var est=$("admin-estado");
+  if(!est) return;
+  var m=document.body.dataset.momento;
+  var txt = forzarMomento ? ("Momento forzado: "+m) : ("Momento auto: "+m);
+  if(forzarDia1) txt += " · Día 1 forzado";
+  est.textContent = txt;
+}
+
+// ====== PAISAJE Y SORPRESAS ======
+(function(){
+  var cielo=$("cielo");
+  function pon(txt,css,clase){var e=el("div",txt,{className:"d "+(clase||"")});e.style.cssText=css;cielo.append(e);return e}
+  function az(a,b){return a+Math.random()*(b-a)}
+  var i;
+  for(i=0;i<45;i++) pon("✦","left:"+az(0,100)+"%;top:"+az(0,65)+"%;color:#fff;font-size:"+az(5,11)+"px;--a:titila;--t:"+az(2,6)+"s;--w:-"+az(0,6)+"s","noche-d");
+  for(i=0;i<3;i++) pon("","left:"+az(5,60)+"%;top:"+az(4,35)+"%;width:90px;height:2px;background:linear-gradient(90deg,transparent,#fff);--a:fugaz;--t:"+(7+i*4)+"s;--w:"+(i*2)+"s","noche-d");
+  for(i=0;i<5;i++) pon("","top:"+az(5,45)+"%;left:0;width:"+az(90,150)+"px;height:30px;border-radius:40px;background:#fffc;box-shadow:25px -14px 0 4px #fffc,55px -6px 0 0 #fffc;--a:cruza;--t:"+az(45,90)+"s;--w:-"+az(0,80)+"s","dia-d");
+  for(i=0;i<4;i++) pon("🦋","left:"+[5,86,12,80][i]+"%;top:"+az(35,75)+"%;font-size:20px;--a:mece;--t:"+az(4,7)+"s","dia-d");
+  for(i=0;i<6;i++) pon("","left:"+az(3,95)+"%;bottom:5%;width:16px;height:22px;border-radius:7px;background:#ffb347;box-shadow:0 0 18px 6px #ff9d3c88;--a:sube;--t:"+az(18,32)+"s;--w:-"+az(0,28)+"s","noche-d");
+  [["#6d7fb3",210,"M0 90 Q70 20 140 70 T290 50 T400 70V120H0Z"],["#4f8a72",150,"M0 70 Q90 30 190 80 T400 55V120H0Z"],["#2f6b4f",90,"M0 60 Q110 100 220 60 T400 75V120H0Z"]].forEach(function(m){
+    cielo.insertAdjacentHTML("beforeend",'<svg class="monte" viewBox="0 0 400 120" preserveAspectRatio="none" style="height:'+m[1]+'px"><path fill="'+m[0]+'" d="'+m[2]+'"/></svg>');
+  });
+  var cons=pon("","left:50%;top:9%;width:110px;height:90px;margin-left:-55px","noche-d");
+  cons.innerHTML='<svg viewBox="0 0 110 90" fill="#fff"><path d="M55 82L14 42 16 17 36 8 55 26 74 8 94 17 96 42Z" fill="none" stroke="#fff4"/><g><circle cx="55" cy="82" r="3"/><circle cx="14" cy="42" r="2"/><circle cx="16" cy="17" r="2"/><circle cx="36" cy="8" r="3"/><circle cx="55" cy="26" r="2"/><circle cx="74" cy="8" r="3"/><circle cx="94" cy="17" r="2"/><circle cx="96" cy="42" r="2"/></g><text x="55" y="52" text-anchor="middle" font-size="13">A y F</text></svg>';
+  for(i=0;i<14;i++){var l=el("div","",{className:"luz"}),c=["#ffd166","#ff8fab","#8ecae6","#b8f2a6"][i%4];l.style.cssText="left:"+(i*7.4+1)+"%;top:"+(Math.sin(i*1.2)*5+5)+"px;background:"+c+";box-shadow:0 0 12px 3px "+c+";animation-delay:-"+i*.3+"s";cielo.append(l)}
+
+  function saludar(){
+    var s={manana:"Buenos días, que sea un lindo día",mediodia:"Buena tarde para ustedes dos",atardecer:"El atardecer también es suyo",noche:"Buenas noches, Ariana y Fabian",madrugada:"Shh, las luciérnagas están despiertas"};
+    $("saludo").textContent=s[document.body.dataset.momento]||"";
+  }
+  saludar(); new MutationObserver(saludar).observe(document.body,{attributes:true,attributeFilter:["data-momento"]});
+
+  function boom(signos,x,y,n){
+    for(var k=0;k<n;k++){
+      var e=el("span",signos[k%signos.length],{className:"boom"});
+      e.style.cssText="left:"+x+"px;top:"+y+"px;font-size:"+az(14,30)+"px;--x:"+az(-170,170)+"px;--y:"+az(-220,160)+"px;--g:"+az(-90,90)+"deg";
+      document.body.append(e);setTimeout(e.remove.bind(e),1900);
+    }
+  }
+  var toques=0;
+  document.addEventListener("click",function(ev){
+    if(ev.target.closest("button,input,textarea,#tarro-wrap,#papelito,.modal,#admin")) return;
+    var x=ev.clientX,y=ev.clientY;
+    function en(e){var r=e.getBoundingClientRect();return getComputedStyle(e).opacity>.5&&x>=r.left-8&&x<=r.right+8&&y>=r.top-8&&y<=r.bottom+8}
+    if(ev.target.tagName==="H1"){if(++toques===5){toques=0;boom(["💙","💜"],x,y,40)}return}
+    if(en($("luna"))) return celebrar(true);
+    if(en($("sol"))) return celebrar(true);
+    if(en(cons)) return boom(["✨","💙","💜"],x,y,24);
+    boom(["💗"],x,y,3);
+  });
+})();
+
+// ====== CIELO QUE GIRA ======
+var celebrando=false;
+function celebrar(corto){
+  if(celebrando) return; celebrando=true;
+  var c=document.createElement("canvas"),x=c.getContext("2d"),W=innerWidth,H=innerHeight,d=Math.min(2,devicePixelRatio||1);
+  c.style.cssText="position:fixed;inset:0;width:100%;height:100%;z-index:350";c.width=W*d;c.height=H*d;x.scale(d,d);
+  document.body.append(c);
+  var dur=corto?5:20, t0=performance.now(), giro=corto?0:5, fuegos=[], prox=0, R=Math.hypot(W,H);
+  c.onclick=function(){dur=0};
+  var est=[];for(var i=0;i<170;i++)est.push({r:Math.random()*R,a:Math.random()*7,s:.6+Math.random()*1.6});
+  var L={F:[[[0,6],[0,0],[4,0]],[[0,3],[3,3]]],A:[[[0,6],[2,0],[4,6]],[[1,4],[3,4]]],B:[[[0,0],[0,6],[3,6],[4,4.5],[3,3],[0,3]],[[0,0],[3,0],[4,1.5],[3,3]]],I:[[[2,0],[2,6]]],N:[[[0,6],[0,0],[4,6],[4,0]]],R:[[[0,6],[0,0],[3,0],[4,1.5],[3,3],[0,3],[4,6]]]};
+  function nombre(txt,cy,color,av){
+    var u=Math.min(W*.9/(txt.length*6),11),ini=W/2-(txt.length*6-2)*u/2,total=0;
+    txt.split("").forEach(function(ch){total+=L[ch].length});
+    var k=0;
+    txt.split("").forEach(function(ch,n){L[ch].forEach(function(tr){
+      var parte=Math.max(0,Math.min(1,av*total-k++));if(!parte)return;
+      var pts=tr.map(function(q){return[ini+n*6*u+q[0]*u,cy+q[1]*u]}),ver=1+parte*(pts.length-1);
+      x.strokeStyle=color;x.lineWidth=1.4;x.shadowColor=color;x.shadowBlur=12;x.beginPath();
+      pts.forEach(function(q,m){if(m<ver)x[m?"lineTo":"moveTo"](q[0],q[1])});x.stroke();
+      x.fillStyle="#fff";pts.forEach(function(q,m){if(m<ver){x.beginPath();x.arc(q[0],q[1],2.6,0,7);x.fill()}});
+      x.shadowBlur=0;
+    })});
+  }
+  function cor(a){return[16*Math.pow(Math.sin(a),3),-(13*Math.cos(a)-5*Math.cos(2*a)-2*Math.cos(3*a)-Math.cos(4*a))]}
+  function corazon(px,py,s,color){x.fillStyle=color;x.beginPath();for(var a=0;a<6.3;a+=.2){var q=cor(a);x.lineTo(px+q[0]*s/16,py+q[1]*s/16)}x.fill()}
+  function corazonCielo(px,py,s,av){
+    if(av<=0) return;
+    var latido=1+.07*Math.pow(Math.sin(performance.now()/300),8),n=Math.ceil(Math.min(1,av)*24);
+    x.strokeStyle="#ff8fb1";x.fillStyle="#fff";x.shadowColor="#ff5c8a";x.shadowBlur=16;x.lineWidth=1.6;x.beginPath();
+    var pts=[];for(var i=0;i<=n;i++){var q=cor(i/24*6.283);pts.push([px+q[0]*s/16*latido,py+q[1]*s/16*latido])}
+    pts.forEach(function(q,i){x[i?"lineTo":"moveTo"](q[0],q[1])});x.stroke();
+    pts.forEach(function(q){x.beginPath();x.arc(q[0],q[1],2.4,0,7);x.fill()});x.shadowBlur=0;
+  }
+  function escena(s){
+    var base=x.globalAlpha,ap=Math.min(1,s/2);
+    var neb=x.createRadialGradient(W/2,H*.4,10,W/2,H*.4,W*.8);neb.addColorStop(0,"rgba(255,110,170,.22)");neb.addColorStop(1,"rgba(120,80,255,0)");x.fillStyle=neb;x.fillRect(0,0,W,H);
+    for(var i=0;i<14;i++){
+      var y=H-((s*(28+i%5*9)+i*97)%(H+60)),px=(i*73%100)/100*W+Math.sin(s+i)*18;
+      x.globalAlpha=base*.75;corazon(px,y,5+i%4*2,i%2?"#ff8fb1":"#ffc2d4");
+    }
+    for(var j=0;j<40;j++){x.globalAlpha=base*(.3+.7*Math.abs(Math.sin(s*2+j)));var bx=(j*137%100)/100*W,by=(j*61%100)/100*H*.75,r=2+j%3;x.fillStyle="#fff6c9";x.fillRect(bx-r,by-.5,r*2,1);x.fillRect(bx-.5,by-r,1,r*2)}
+    x.globalAlpha=base;
+    var m=(s%2.6)/.9;if(m<1){var sx=W*(.1+(Math.floor(s/2.6)*.37)%.6)+m*170,sy=H*.07+m*90,gr=x.createLinearGradient(sx-80,sy-42,sx,sy);gr.addColorStop(0,"#fff0");gr.addColorStop(1,"#fff");x.strokeStyle=gr;x.lineWidth=2;x.beginPath();x.moveTo(sx-80,sy-42);x.lineTo(sx,sy);x.stroke()}
+    var suelo=H+(1-ap)*140-70;
+    x.fillStyle="#140c2e";x.beginPath();x.moveTo(0,H);x.lineTo(0,suelo+40);x.quadraticCurveTo(W/2,suelo-45,W,suelo+40);x.lineTo(W,H);x.fill();
+    var cy=suelo-4;x.fillStyle=x.strokeStyle="#07041a";x.lineCap="round";
+    [[-17,1],[17,-1]].forEach(function(f){var cx=W/2+f[0];
+      x.beginPath();x.arc(cx,cy-52,10,0,7);x.fill();
+      x.beginPath();x.moveTo(cx-6,cy-40);x.lineTo(cx+6,cy-40);x.lineTo(cx+(f[1]>0?14:8),cy);x.lineTo(cx-(f[1]>0?14:8),cy);x.fill();
+      if(f[1]>0){x.beginPath();x.ellipse(cx-6,cy-46,7,13,.3,0,7);x.fill()}
+      x.lineWidth=4;x.beginPath();x.moveTo(cx+f[1]*5,cy-34);x.lineTo(W/2,cy-22);x.stroke()});
+    corazon(W/2,cy-78+Math.sin(s*2)*4,11,"#ff5c8a");
+    if(s>6){x.globalAlpha=base*Math.min(1,(s-6)/1.5);x.textAlign="center";x.fillStyle="#fff";x.shadowColor="#ff8fb1";x.shadowBlur=14;x.font="700 "+Math.min(28,W/14)+"px Gaegu,cursive";x.fillText("Ariana y Fabian",W/2,H*.64);x.fillText("bajo el mismo cielo, siempre",W/2,H*.64+32);x.shadowBlur=0;x.globalAlpha=base}
+  }
+  function astro(ang,sol){
+    var px=W/2+Math.cos(ang)*W*.4,py=H*.62+Math.sin(ang)*H*.45;
+    x.shadowColor=sol?"#ffb52e":"#cdd8ff";x.shadowBlur=50;x.fillStyle=sol?"#ffd45c":"#f4f6ff";
+    x.beginPath();x.arc(px,py,34,0,7);x.fill();x.shadowBlur=0;
+    if(sol){x.strokeStyle="#ffd45c";x.lineWidth=3;x.lineCap="round";for(var r=0;r<16;r++){var q=r*Math.PI/8+performance.now()/900,l=r%2?52:64;x.beginPath();x.moveTo(px+Math.cos(q)*42,py+Math.sin(q)*42);x.lineTo(px+Math.cos(q)*l,py+Math.sin(q)*l);x.stroke()}}
+    if(!sol){x.fillStyle="#c9cfe0";[[-10,-8,7],[11,9,9],[8,-15,4]].forEach(function(q){x.beginPath();x.arc(px+q[0],py+q[1],q[2],0,7);x.fill()})}
+  }
+  function cuadro(now){
+    var t=(now-t0)/1000;
+    if(t>=dur){c.remove();celebrando=false;return}
+    x.globalAlpha=Math.min(1,t*2,(dur-t));
+    var g=t<giro?t/giro:1, vuelta=(1-Math.cos(g*Math.PI))/2*Math.PI*6, dia=giro&&g<1?Math.max(0,Math.sin(vuelta)):0;
+    var f=x.createLinearGradient(0,0,0,H);
+    f.addColorStop(0,"rgb("+(10+dia*110|0)+","+(12+dia*170|0)+","+(45+dia*200|0)+")");
+    f.addColorStop(1,"rgb("+(45+dia*210|0)+","+(20+dia*150|0)+","+(75+dia*60|0)+")");
+    x.fillStyle=f;x.fillRect(0,0,W,H);
+    var estela=g<1?Math.sin(g*Math.PI)*.7:0;
+    est.forEach(function(e){
+      var a=e.a+vuelta+t*.02;
+      x.strokeStyle="rgba(255,255,255,"+(1-dia*.8)+")";x.lineWidth=e.s;x.lineCap="round";
+      x.beginPath();x.arc(W/2,H*.62,e.r,a-estela-.002,a);x.stroke();
+    });
+    if(g<1){astro(vuelta-Math.PI/2,true);astro(vuelta+Math.PI/2,false)}
+    else{
+      astro(-Math.PI*.5,false);
+      var av=(t-giro)/(corto?2:3);
+      escena(t-giro);
+      nombre("ARIANA",H*.24,"#f9a8d4",av);
+      corazonCielo(W/2,H*.415,Math.min(W*.13,52),av-.8);
+      nombre("FABIAN",H*.52,"#7dd3fc",av-1.4);
+      if(t>prox){prox=t+.45;var fx=W*(.15+Math.random()*.7),fy=H*(.08+Math.random()*.7),col="hsl("+(Math.random()*360|0)+",95%,70%)";
+        var cora=Math.random()<.5;
+        for(var k=0;k<48;k++){var an=k/48*6.283,v=1+Math.random()*2.6,q=cora?cor(an):[Math.cos(an)*v,Math.sin(an)*v];fuegos.push({x:fx,y:fy,vx:cora?q[0]*.15:q[0],vy:cora?q[1]*.15:q[1],v:1,c:col})}}
+      fuegos=fuegos.filter(function(q){return q.v>0});
+      fuegos.forEach(function(q){q.x+=q.vx;q.y+=q.vy;q.vy+=.03;q.v-=.014;x.strokeStyle=q.c;x.lineWidth=2.5*Math.max(0,q.v);x.beginPath();x.moveTo(q.x,q.y);x.lineTo(q.x-q.vx*4,q.y-q.vy*4);x.stroke()});
+    }
+    requestAnimationFrame(cuadro);
+  }
+  requestAnimationFrame(cuadro);
+}
+
+// ====== INIT ======
+var diaVisto=dia();
+function revisarDia(){actualizarMomento();if(dia()!==diaVisto){diaVisto=dia();resumenCierre="";if(yo)pintar()}}
+setInterval(revisarDia,15000);
+document.addEventListener("visibilitychange",function(){if(!document.hidden)revisarDia()});
+actualizarMomento();
+setInterval(actualizarMomento, 60000);
+setInterval(function(){if(yo)actualizarFechaPapel()}, 30000);
+
+pintar();
+if(location.protocol==="file:"){conectar().then(pintar)}
+
+})();
+</script>
+</body>
+</html>
